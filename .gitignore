@@ -1,0 +1,29 @@
+# Credentials and secrets
+.env
+terraform.tfvars
+*.tfvars
+!terraform.tfvars.example
+
+# Terraform state (sensitive — use remote backend in production)
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

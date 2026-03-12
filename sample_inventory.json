@@ -1,0 +1,177 @@
+{
+  "metadata": {
+    "source_url": "https://vcd.educloud.example.com",
+    "source_org": "BCnet-Org",
+    "source_vdc": "BCnet-VDC",
+    "exported_at": "2026-02-10T18:00:00+00:00",
+    "total_vms": 4,
+    "total_vcpus": 12,
+    "total_memory_mb": 20480,
+    "total_disk_mb": 245760,
+    "vapps": ["infra-services", "web-stack"]
+  },
+  "vms": [
+    {
+      "name": "moodle-prod",
+      "vapp_name": "web-stack",
+      "vdc_name": "BCnet-VDC",
+      "vcpus": 4,
+      "memory_mb": 8192,
+      "status": "POWERED_ON",
+      "is_deployed": true,
+      "guest_os": "Ubuntu Linux (64-bit)",
+      "description": "Moodle LMS production server",
+      "storage_profile": "Standard",
+      "disks": [
+        {
+          "name": "Hard disk 1",
+          "capacity_mb": 81920,
+          "bus_type": "paravirtual",
+          "bus_sub_type": "VirtualSCSI",
+          "bus_number": 0,
+          "unit_number": 0,
+          "instance_id": "2000"
+        },
+        {
+          "name": "Hard disk 2",
+          "capacity_mb": 40960,
+          "bus_type": "paravirtual",
+          "bus_sub_type": "VirtualSCSI",
+          "bus_number": 0,
+          "unit_number": 1,
+          "instance_id": "2001"
+        }
+      ],
+      "networks": [
+        {
+          "network": "BCnet-Internal",
+          "ip_address": "10.10.1.20",
+          "allocation_mode": "MANUAL",
+          "mac_address": "00:50:56:01:00:20",
+          "is_connected": true,
+          "is_primary": true,
+          "adapter_type": "VMXNET3",
+          "nic_index": 0
+        }
+      ],
+      "total_disk_mb": 122880
+    },
+    {
+      "name": "moodle-db",
+      "vapp_name": "web-stack",
+      "vdc_name": "BCnet-VDC",
+      "vcpus": 4,
+      "memory_mb": 8192,
+      "status": "POWERED_ON",
+      "is_deployed": true,
+      "guest_os": "Ubuntu Linux (64-bit)",
+      "description": "Moodle MySQL database server",
+      "storage_profile": "High-Performance",
+      "disks": [
+        {
+          "name": "Hard disk 1",
+          "capacity_mb": 40960,
+          "bus_type": "paravirtual",
+          "bus_sub_type": "VirtualSCSI",
+          "bus_number": 0,
+          "unit_number": 0,
+          "instance_id": "2000"
+        },
+        {
+          "name": "Hard disk 2",
+          "capacity_mb": 102400,
+          "bus_type": "paravirtual",
+          "bus_sub_type": "VirtualSCSI",
+          "bus_number": 0,
+          "unit_number": 1,
+          "instance_id": "2001"
+        }
+      ],
+      "networks": [
+        {
+          "network": "BCnet-Internal",
+          "ip_address": "10.10.1.21",
+          "allocation_mode": "MANUAL",
+          "mac_address": "00:50:56:01:00:21",
+          "is_connected": true,
+          "is_primary": true,
+          "adapter_type": "VMXNET3",
+          "nic_index": 0
+        }
+      ],
+      "total_disk_mb": 143360
+    },
+    {
+      "name": "log-server",
+      "vapp_name": "infra-services",
+      "vdc_name": "BCnet-VDC",
+      "vcpus": 2,
+      "memory_mb": 2048,
+      "status": "POWERED_ON",
+      "is_deployed": true,
+      "guest_os": "Ubuntu Linux (64-bit)",
+      "description": "Centralized logging (rsyslog + Grafana)",
+      "storage_profile": "Standard",
+      "disks": [
+        {
+          "name": "Hard disk 1",
+          "capacity_mb": 40960,
+          "bus_type": "paravirtual",
+          "bus_sub_type": "VirtualSCSI",
+          "bus_number": 0,
+          "unit_number": 0,
+          "instance_id": "2000"
+        }
+      ],
+      "networks": [
+        {
+          "network": "BCnet-Internal",
+          "ip_address": "10.10.1.10",
+          "allocation_mode": "MANUAL",
+          "mac_address": "00:50:56:01:00:10",
+          "is_connected": true,
+          "is_primary": true,
+          "adapter_type": "VMXNET3",
+          "nic_index": 0
+        }
+      ],
+      "total_disk_mb": 40960
+    },
+    {
+      "name": "spss-server",
+      "vapp_name": "infra-services",
+      "vdc_name": "BCnet-VDC",
+      "vcpus": 2,
+      "memory_mb": 2048,
+      "status": "POWERED_OFF",
+      "is_deployed": false,
+      "guest_os": "Microsoft Windows Server 2019 (64-bit)",
+      "description": "SPSS Statistics license server",
+      "storage_profile": "Standard",
+      "disks": [
+        {
+          "name": "Hard disk 1",
+          "capacity_mb": 61440,
+          "bus_type": "paravirtual",
+          "bus_sub_type": "VirtualSCSI",
+          "bus_number": 0,
+          "unit_number": 0,
+          "instance_id": "2000"
+        }
+      ],
+      "networks": [
+        {
+          "network": "BCnet-Internal",
+          "ip_address": "10.10.1.30",
+          "allocation_mode": "MANUAL",
+          "mac_address": "00:50:56:01:00:30",
+          "is_connected": true,
+          "is_primary": true,
+          "adapter_type": "VMXNET3",
+          "nic_index": 0
+        }
+      ],
+      "total_disk_mb": 61440
+    }
+  ]
+}
